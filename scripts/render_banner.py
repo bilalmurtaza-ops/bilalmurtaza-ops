@@ -8,6 +8,7 @@ pixel grid scaled 6x to 900x264 with shape-rendering="crispEdges".
 
 from __future__ import annotations
 
+import html
 import math
 import pathlib
 import struct
@@ -185,7 +186,7 @@ class PixelCanvas:
         """Emit compact, razor-sharp SVG by batching same-color runs into one <path> per color."""
         lines: list[str] = [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w * SCALE} {self.h * SCALE}" '
-            f'width="100%" shape-rendering="crispEdges" role="img" aria-label="{label}">',
+            f'width="100%" shape-rendering="crispEdges" role="img" aria-label="{html.escape(label, quote=True)}">',
             "  <style>",
             css.strip("\n"),
             "  </style>",
