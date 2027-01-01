@@ -1,8 +1,8 @@
-"""Sync live repository activity and upstream PR status into README.md.
+"""Sync recent repository activity and upstream PR status into README.md.
 
-Uses only the Python standard library. Updates only the block bounded by
-<!-- LIVE-PULSE:START --> and <!-- LIVE-PULSE:END -->, and skips writing when
-the substantive content (ignoring the timestamp footer) has not changed.
+Uses only the Python standard library. Updates the compact block bounded by
+<!-- LIVE-PULSE:START --> and <!-- LIVE-PULSE:END -->, skipping writes when
+only the date footer would change.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ UPSTREAM_PRS = [
 ]
 START_MARKER = "<!-- LIVE-PULSE:START -->"
 END_MARKER = "<!-- LIVE-PULSE:END -->"
-TIMESTAMP_RE = re.compile(r"^<sub>Auto-synced daily via GitHub Actions.*</sub>$", re.MULTILINE)
+TIMESTAMP_RE = re.compile(r"^<sub>synced .*</sub>$", re.MULTILINE)
 
 
 def gh_get(url: str) -> object:
@@ -64,48 +64,42 @@ def build_pulse_body() -> tuple[str, str]:
         if not r.get("fork")
         and not r.get("private")
         and str(r.get("name", "")).lower() != USERNAME.lower()
-    ][:5]
+    ][:3]
 
-    repo_rows: list[str] = []
+    recent_items: list[str] = []
     for repo in repos:
         name = str(repo["name"])
         url = str(repo["html_url"])
-        lang = str(repo.get("language") or "—")
-        pushed = str(repo.get("pushed_at") or "")[:10] or "—"
+        lang = str(repo.get("language") or "")
+        pushed = str(repo.get("pushed_at") or "")[:10]
         release = get_latest_release_tag(USERNAME, name)
-        topics_count = len(repo.get("topics") or [])
-        meta = f"`{release}`" if release else f"{topics_count} topics"
-        repo_rows.append(f"| [`{name}`]({url}) | `{lang}` | {meta} | `{pushed}` |")
+        extra = f" · `{release}`" if release else (f" · {lang}" if lang else "")
+        recent_items.append(f"[`{name}`]({url}){extra} ({pushed})")
 
-    pr_lines: list[str] = []
+    pr_items: list[str] = []
     for full_repo, number in UPSTREAM_PRS:
         pr = gh_get(f"https://api.github.com/repos/{full_repo}/pulls/{number}")
         if not isinstance(pr, dict):
             continue
-        title = str(pr.get("title") or "").replace("|", "\\|")
         html_url = str(pr.get("html_url") or "")
         if pr.get("merged_at"):
-            status = "`MERGED`"
+            status = "merged"
         elif str(pr.get("state", "")).lower() == "closed":
-            status = "`CLOSED`"
+            status = "closed"
         else:
-            status = "`OPEN`"
-        pr_lines.append(f"- {status} [`{full_repo}#{number}`]({html_url}) — {title}")
+            status = "open"
+        pr_items.append(f"[`{full_repo}#{number}`]({html_url}) ({status})")
 
     parts = [
-        "#### Recently Updated Repositories",
+        "### Lately",
         "",
-        "| Repository | Language | Release / Topics | Last Push |",
-        "|---|---|---|---|",
-        *repo_rows,
+        f"Recent pushes: {' · '.join(recent_items)}",
         "",
-        "#### Upstream Open Source PRs",
-        "",
-        *pr_lines,
+        f"Upstream PRs: {' · '.join(pr_items)}",
     ]
     core_body = "\n".join(parts)
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    footer = f"<sub>Auto-synced daily via GitHub Actions · Last updated {today} UTC</sub>"
+    footer = f"<sub>synced {today} utc</sub>"
     return core_body, footer
 
 
