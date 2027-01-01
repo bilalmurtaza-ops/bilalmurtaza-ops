@@ -115,7 +115,9 @@ FONT_5X7: dict[str, list[str]] = {
 # Compact 3x5 pixel font for quiet subtitle
 FONT_3X5: dict[str, list[str]] = {
     "a": [".#.", "#.#", "###", "#.#", "#.#"],
+    "b": ["##.", "#.#", "##.", "#.#", "##."],
     "e": ["###", "#..", "##.", "#..", "###"],
+    "f": ["###", "#..", "##.", "#..", "#.."],
     "i": ["###", ".#.", ".#.", ".#.", "###"],
     "k": ["#.#", "#.#", "##.", "#.#", "#.#"],
     "m": ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
@@ -124,8 +126,10 @@ FONT_3X5: dict[str, list[str]] = {
     "r": ["##.", "#.#", "##.", "#.#", "#.#"],
     "s": [".##", "#..", ".#.", "..#", "##."],
     "t": ["###", ".#.", ".#.", ".#.", ".#."],
+    "w": ["#...#", "#...#", "#.#.#", "##.##", "#...#"],
     "y": ["#.#", "#.#", ".#.", ".#.", ".#."],
     "&": [".#.", "#.#", ".#.", "#.#", ".##"],
+    ",": ["...", "...", "...", ".#.", "#.."],
     "·": ["...", "...", ".#.", "...", "..."],
     " ": ["..", "..", "..", "..", ".."],
 }
@@ -400,8 +404,8 @@ def draw_scene(mode: str) -> tuple[PixelCanvas, str]:
             (116, 5, "tw-c", pal["star_a"]),
             (138, 7, "tw-b", pal["star_a"]),
             (143, 14, "tw-a", pal["star_b"]),
-            (104, 19, "tw-c", pal["star_a"]),
-            (115, 18, "tw-a", pal["star_b"]),
+            (94, 10, "tw-c", pal["star_a"]),
+            (121, 13, "tw-a", pal["star_b"]),
             (136, 18, "tw-c", pal["star_a"]),
             (90, 4, "tw-b", pal["star_b"]),
         ]
@@ -561,7 +565,7 @@ def draw_scene(mode: str) -> tuple[PixelCanvas, str]:
     c.draw_text(
         10,
         17,
-        "pakistan · systems & re",
+        "pakistan · web, apps & infra",
         FONT_3X5,
         color=pal["text_sub"],
         shadow=None,
@@ -607,7 +611,7 @@ def main() -> int:
         canvas, css = draw_scene(mode)
         svg = canvas.to_svg(
             css=css,
-            label="bilal murtaza — pakistan · systems & reverse engineering",
+            label="bilal murtaza — pakistan · web, apps & infra",
         )
         svg_path = assets / f"banner-{mode}.svg"
         svg_path.write_text(svg, encoding="utf-8", newline="\n")

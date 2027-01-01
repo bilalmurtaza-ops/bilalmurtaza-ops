@@ -1,21 +1,21 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-  <img alt="bilal murtaza — pakistan · systems & reverse engineering" src="./assets/banner-dark.svg" width="100%" />
+  <img alt="bilal murtaza — pakistan · web, apps & infra" src="./assets/banner-dark.svg" width="100%" />
 </picture>
 
 <br />
 
-Hi, I'm Bilal. I'm a developer from Pakistan who spends too much time taking apart routers, set-top boxes, and bloated vendor software to see how they actually work, then building smaller, cleaner replacements.
+Hi, I'm Bilal. I'm a developer from Pakistan who builds web and mobile apps, runs bots and VPS infrastructure, and keeps production sites running with solid auth, SQL databases, and edge security. I lean heavily on modern tooling and AI-assisted workflows to move fast, ship real things, and learn by tearing stuff apart.
 
-Most of what lives here is hardware reverse engineering, embedded Linux, Rust desktop tooling, and security work. Along the way I built [Manzil](https://github.com/bilalmurtaza-ops/Manzil), which took 1st place in the All-Pakistan PGC competition.
+Outside of everyday web work, I also enjoy tinkering with Linux, desktop utilities, and hardware reverse engineering on my own gear. Along the way I built [Manzil](https://github.com/bilalmurtaza-ops/Manzil), which took 1st place in the All-Pakistan PGC competition.
 
-### Things I've been building
+### Things I work with & build
 
-- Brought mainline Armbian Linux 6.12 to a locked PTCL ZTE S805X set-top box in [zte-b760hs3-s805x-re](https://github.com/bilalmurtaza-ops/zte-b760hs3-s805x-re), and audited/hardened a Broadcom BCM6318 MIPS32 router into a zero-trust firewall with a custom Web UI in [kasda-kw58283-bcm6318-re](https://github.com/bilalmurtaza-ops/kasda-kw58283-bcm6318-re).
-- Replaced XPG Prime's 1 GB Electron app with a 1.65 MB Rust + WebView2 RGB controller ([spectrix-d50](https://github.com/bilalmurtaza-ops/spectrix-d50)), built a Linux `hidraw` daemon and CLI for Mountain Everest keyboards ([everest-linux](https://github.com/bilalmurtaza-ops/everest-linux)), and wrote an in-place binary patcher fixing a Windows DLL crash in Mountain Base Camp ([mountain-basecamp-everest360-usb-patcher](https://github.com/bilalmurtaza-ops/mountain-basecamp-everest360-usb-patcher)).
-- Designed a dual-stack IPv4/IPv6 edge anti-abuse architecture ([edge-shield](https://github.com/bilalmurtaza-ops/edge-shield)) and an offline-first AI study planner for Pakistani Matric students ([Manzil](https://github.com/bilalmurtaza-ops/Manzil)).
-- Contributing Windows support improvements upstream to [rokartur/rscode](https://github.com/rokartur/rscode).
+- **Web, apps & backend:** Full-stack websites and mobile apps with TypeScript, React Native/Expo, Supabase, PostgreSQL/SQL schemas, authentication, and Deno Deploy edge functions—plus running and maintaining Discord bots and Linux VPS setups.
+- **Security & reliability:** Built [edge-shield](https://github.com/bilalmurtaza-ops/edge-shield) (dual-stack IPv4/IPv6 HMAC attestation, replay protection, and atomic SQL quotas) and shipped [Manzil](https://github.com/bilalmurtaza-ops/Manzil) (offline-first AI study planner for Pakistani Matric students).
+- **Side tinkering (RE & tools):** Replaced XPG Prime's 1 GB Electron app with a 1.65 MB Rust + WebView2 controller ([spectrix-d50](https://github.com/bilalmurtaza-ops/spectrix-d50)), built a Linux `hidraw` tool for Mountain Everest keyboards ([everest-linux](https://github.com/bilalmurtaza-ops/everest-linux)), patched a Windows DLL crash ([mountain-basecamp-everest360-usb-patcher](https://github.com/bilalmurtaza-ops/mountain-basecamp-everest360-usb-patcher)), and experimented with Armbian Linux & router hardening ([zte-b760hs3-s805x-re](https://github.com/bilalmurtaza-ops/zte-b760hs3-s805x-re), [kasda-kw58283-bcm6318-re](https://github.com/bilalmurtaza-ops/kasda-kw58283-bcm6318-re)).
+- **Open source:** Contributing Windows support improvements upstream to [rokartur/rscode](https://github.com/rokartur/rscode).
 
 <!-- LIVE-PULSE:START -->
 ### Lately
