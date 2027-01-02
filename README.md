@@ -20,11 +20,11 @@ Outside of everyday web work, I also enjoy tinkering with Linux, desktop utiliti
 <!-- LIVE-PULSE:START -->
 ### Lately
 
-Recent pushes: [`zte-b760hs3-s805x-re`](https://github.com/bilalmurtaza-ops/zte-b760hs3-s805x-re) · Python (2027-01-01) · [`mountain-basecamp-everest360-usb-patcher`](https://github.com/bilalmurtaza-ops/mountain-basecamp-everest360-usb-patcher) · Python (2027-01-01) · [`edge-shield`](https://github.com/bilalmurtaza-ops/edge-shield) · TypeScript (2027-01-01)
+Recent pushes: [`Manzil`](https://github.com/bilalmurtaza-ops/Manzil) · TypeScript (2027-01-01) · [`edge-shield`](https://github.com/bilalmurtaza-ops/edge-shield) · TypeScript (2027-01-01) · [`mountain-basecamp-everest360-usb-patcher`](https://github.com/bilalmurtaza-ops/mountain-basecamp-everest360-usb-patcher) · Python (2027-01-01)
 
 Upstream PRs: [`rokartur/rscode#1969`](https://github.com/rokartur/rscode/pull/1969) (open) · [`rokartur/rscode#1915`](https://github.com/rokartur/rscode/pull/1915) (open)
 
-<sub>synced 2027-01-01 utc</sub>
+<sub>synced 2027-01-02 utc</sub>
 <!-- LIVE-PULSE:END -->
 
 <br />
